@@ -1,0 +1,1 @@
+{"order_id":"TEST-123","transaction_id":"test-txn-123","transaction_status":"settlement","payment_type":"bank_transfer","fraud_status":"accept","gross_amount":"50000","currency":"IDR","status_code":"200","signature_key":""} 

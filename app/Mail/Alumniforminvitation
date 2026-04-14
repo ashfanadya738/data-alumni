@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\Alumni;
+use Illuminate\Bus\Queueable;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Queue\SerializesModels;
+
+class AlumniFormInvitation extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public Alumni $alumni;
+    public string $formUrl;
+    public string $plainPassword;
+
+    public function __construct(Alumni $alumni, string $formUrl, string $plainPassword)
+    {
+        $this->alumni        = $alumni;
+        $this->formUrl       = $formUrl;
+        $this->plainPassword = $plainPassword;
+    }
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(
+            subject: '📋 Lengkapi Data Alumni – ' . config('app.name'),
+        );
+    }
+
+    public function content(): Content
+    {
+        return new Content(
+            view: 'emails.alumni-form-invitation',
+        );
+    }
+}
